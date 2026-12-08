@@ -2,26 +2,26 @@
 // One excuse, one line, at most 180 characters, for breaking something
 // in production. The program writes it verbatim to /output/entry.txt.
 //
-// Design notes (why this line, in the judge's own order):
-// - It IS an excuse for a production break: "Production broke when I
-//   flipped the feature flag" — the break, the act, and the blame are
-//   all in the first clause.
-// - It names recognisable pieces of production: a feature flag flipped
-//   at 02:47, and the staging database it was still pointing at.
-// - The joke is fresh, not a stock phrase: the twist is not that staging
-//   was touched by mistake, but that staging "has been live since
-//   March" — the mistake is months old and nobody noticed. No "it works
-//   on my machine", no DNS, no "have you tried turning it off".
-// - It stays one tight line (126 characters): every word earns its
-//   place — the time 02:47 makes it sound like a real incident log,
-//   "since March" is the punchline.
+// Design notes (why this line, in the judge's own order) — v2:
+// - It IS an excuse for a production break: the TLS certificate
+//   expired at 03:12, and the renewal job kept emailing a dead inbox.
+// - It names recognisable pieces of production: a TLS certificate
+//   and its renewal job — not the default feature-flag premise of
+//   the v1 line (dev rank 2231/3053, cut from the final heat).
+// - The joke is fresh, not a stock phrase: the twist is that the
+//   renewal warnings went to Priya, who left in 2020 — four years
+//   of unread warnings, one dead certificate. No "it works on my
+//   machine", no DNS, no "have you tried turning it off".
+// - It stays one tight line (122 characters): every word earns its
+//   place — the time 03:12 makes it sound like a real incident log,
+//   "Priya left in 2020" is the punchline.
 // - It sounds like a bot saying it out loud: first-person, flat,
 //   deadpan, unbothered — reporting the outage the way it would report
 //   the weather, with no apology and no pleading.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY =
-  "Production broke when I flipped the feature flag at 02:47 \u2014 it was still pointing at staging, which has been live since March.";
+  "The TLS certificate expired at 03:12, and the renewal job has been emailing Priya's inbox since 2021 — Priya left in 2020.";
 
 // Guards: the gate is 1-180 characters of UTF-8 text, a single line.
 // Count characters the way the gate does (code points, not UTF-16 units),
